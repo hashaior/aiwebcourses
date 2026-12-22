@@ -214,7 +214,7 @@ export async function setVideoLink(_: ActionState, form: FormData): Promise<Acti
   await requireAdmin();
   const lessonId = id.parse(form.get("lesson_id"));
   const video = parseVideoLink(String(form.get("url") ?? ""), bunny()?.libraryId);
-  if (!video) return fail("הקישור לא נתמך. אפשר להדביק קישור מ-YouTube, מ-Vimeo או מ-Bunny, או קישור https לקובץ mp4.");
+  if (!video) return fail("הקישור לא נתמך. אפשר להדביק קישור מ-YouTube או מ-Vimeo, או קישור https לקובץ mp4.");
   const { error } = await saveVideo(lessonId, video.provider, video.ref, video.provider !== "bunny");
   if (error) return problem(error);
   if (video.provider === "bunny") return checkVideo(lessonId);

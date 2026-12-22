@@ -44,7 +44,7 @@ export default async function EditLesson({ params }: { params: Promise<{ id: str
             <Field label="מודול">
               <select className="input" name="module_id" defaultValue={lesson.module_id}>{modules.map((m) => <option key={m.id} value={m.id}>{m.title}</option>)}</select>
             </Field>
-            <Field label="משך" hint="דקות:שניות. מתמלא לבד בהעלאה ל-Bunny">
+            <Field label="משך" hint="דקות ושניות, למשל 12:30">
               <input key={lesson.duration_seconds} className="input" dir="ltr" name="duration" defaultValue={formatDuration(lesson.duration_seconds)} placeholder="12:30" />
             </Field>
           </div>

@@ -71,12 +71,12 @@ export function VideoPanel({ lessonId, video, canUpload }: { lessonId: string; v
           {video ? "העלאת סרטון חדש במקומו" : "העלאת סרטון"}
           <input type="file" accept="video/*" className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void send(f); }} />
         </label>
-      ) : <p className="text-ash">העלאה ישירה תיפתח אחרי חיבור Bunny Stream. ההסבר בקובץ docs/video.md.</p>}
+      ) : null}
       <p role="status" className={message?.ok ? "text-good" : "text-bad"}>{message?.message}</p>
 
       <ActionForm action={setVideoLink} submit="שמירת הקישור" buttonClass="btn btn-quiet" resetOnSuccess>
         <input type="hidden" name="lesson_id" value={lessonId} />
-        <Field label="או קישור לסרטון" hint="YouTube, Vimeo, Bunny או קובץ mp4. סרטון מחוץ ל-Bunny לא מוגן מפני שיתוף הקישור.">
+        <Field label="קישור לסרטון" hint="YouTube, Vimeo או קובץ mp4. מי שמקבל קישור כזה יכול לצפות גם בלי גישה לקורס.">
           <input className="input" dir="ltr" name="url" type="text" required placeholder="https://" />
         </Field>
       </ActionForm>
