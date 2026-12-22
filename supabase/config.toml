@@ -1,0 +1,30 @@
+# Local development with the Supabase CLI: npx supabase start
+project_id = "ai-video-academy"
+
+[db]
+major_version = 17
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[auth]
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/**"]
+minimum_password_length = 8
+
+[auth.email]
+enabled = true
+enable_confirmations = true
+
+[auth.email.template.confirmation]
+subject = "אימות כתובת המייל"
+content_path = "./supabase/templates/confirmation.html"
+
+[auth.email.template.invite]
+subject = "הגישה שלך מוכנה"
+content_path = "./supabase/templates/invite.html"
+
+[auth.email.template.recovery]
+subject = "איפוס סיסמה"
+content_path = "./supabase/templates/recovery.html"
