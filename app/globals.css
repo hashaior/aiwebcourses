@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @theme {
+  --font-display: "Rubik Variable", "Arial Hebrew", Arial, sans-serif;
   --font-sans: "IBM Plex Sans Hebrew", "Arial Hebrew", Arial, sans-serif;
   --color-ink: #0b0b0e;
   --color-coal: #131317;
@@ -63,12 +64,25 @@
   .tag { display: inline-block; padding: .1rem .6rem; border-radius: 6px; font-size: .875rem; background: var(--color-slate); color: var(--color-ash); white-space: nowrap; }
   .tag-on { background: #1d2c4d; color: #a9caff; }
 
-  .scrub { appearance: none; width: 100%; height: 2.75rem; background: transparent; cursor: grab; }
-  .scrub:active { cursor: grabbing; }
-  .scrub::-webkit-slider-runnable-track { height: 3px; border-radius: 3px; background: rgb(255 255 255 / .35); }
-  .scrub::-moz-range-track { height: 3px; border-radius: 3px; background: rgb(255 255 255 / .35); }
-  .scrub::-webkit-slider-thumb { appearance: none; width: 8px; height: 30px; margin-top: -13.5px; border-radius: 4px; background: #fff; }
-  .scrub::-moz-range-thumb { width: 8px; height: 30px; border: 0; border-radius: 4px; background: #fff; }
+  /* Opening screen: a stage lit from the phone's side. */
+  .stage { background: radial-gradient(60rem 44rem at 12% 45%, #3a22a0 0%, #1c1350 38%, transparent 72%), var(--color-ink); overflow: clip; }
+  .hook {
+    display: block; text-align: start; font-family: var(--font-display); font-weight: 800;
+    font-size: clamp(2.1rem, 5.1vw, 4.4rem); line-height: 1.08; letter-spacing: -.025em; text-wrap: balance;
+    min-height: 2.75rem; transition: color .3s;
+  }
+  .fold { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .35s ease, visibility .35s; }
+  .fold-open { grid-template-rows: 1fr; visibility: visible; }
+  .phone {
+    width: min(19.5rem, 78vw); aspect-ratio: 9 / 18; margin-inline: auto; padding: .55rem; border-radius: 2.6rem;
+    background: #050507; box-shadow: 0 0 0 1px #57507e, 0 2.5rem 5rem -1rem rgb(0 0 0 / .7);
+  }
+  @media (min-width: 64rem) { .phone { width: min(21rem, calc((100dvh - 8rem) / 2)); rotate: -3deg; margin-inline: 2rem; } }
+  .door h2, .big { font-family: var(--font-display); font-weight: 800; letter-spacing: -.02em; line-height: 1.05; }
+  .big { font-size: clamp(2.1rem, 5vw, 4rem); }
+  .bubble { max-width: 85%; padding: .6rem 1rem; border-radius: 1.1rem; font-size: 1.125rem; width: fit-content; }
+  .bubble-me { background: var(--color-violet); border-start-start-radius: .3rem; }
+  .bubble-them { background: #2a2a33; margin-inline-start: auto; border-start-end-radius: .3rem; }
 }
 
 /* Sections lift slightly as they scroll in. Browsers without support just show them. */
@@ -76,7 +90,11 @@
   @supports (animation-timeline: view()) {
     .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
     @keyframes rise { from { opacity: .25; transform: translateY(28px); } }
+    .bubble { animation: say linear both; animation-timeline: view(); animation-range: entry 20% entry 160%; }
+    @keyframes say { from { opacity: 0; transform: translateY(20px) scale(.94); } }
   }
+  .pop { animation: pop .4s cubic-bezier(.2, 1.5, .5, 1) both; }
+  @keyframes pop { from { opacity: 0; transform: scale(.7); } }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

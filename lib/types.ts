@@ -97,6 +97,16 @@ export type Settings = {
   logo_url: string | null;
   hero_title: string;
   hero_text: string;
+  hooks: ListItem[];
+  chat_title: string;
+  chat: ListItem[];
+  chat_answer: string;
+  personal_title: string;
+  personal: ListItem[];
+  personal_note: string;
+  business_title: string;
+  business: ListItem[];
+  closing_title: string;
   contact_email: string;
   contact_phone: string;
   whatsapp: string;

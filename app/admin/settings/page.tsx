@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { saveSettings } from "@/app/actions/admin";
+import { ListField } from "@/components/admin/list-field";
 import { MediaField } from "@/components/admin/media-field";
 import { ActionForm, Field } from "@/components/form";
 import { LEGAL } from "@/components/site/chrome";
@@ -20,8 +21,20 @@ export default async function SettingsPage() {
         <fieldset className="grid gap-5"><legend className="mb-4 text-2xl font-semibold">מותג</legend>
           <Field label="שם המותג"><input className="input" name="brand_name" defaultValue={s.brand_name} required maxLength={80} /></Field>
           <MediaField name="logo_url" label="לוגו" initial={s.logo_url} hint="PNG או WebP עם רקע שקוף, בצבע בהיר" />
-          <Field label="כותרת ראשית בדף הבית"><input className="input" name="hero_title" defaultValue={s.hero_title} maxLength={200} /></Field>
-          <Field label="טקסט ליד הכותרת"><textarea className="input" name="hero_text" defaultValue={s.hero_text} maxLength={1000} /></Field>
+        </fieldset>
+        <fieldset className="grid gap-6"><legend className="mb-4 text-2xl font-semibold">טקסטים בדף הבית</legend>
+          <ListField name="hooks" label="השאלות הגדולות בפתיחה" initial={s.hooks} titleLabel="שאלה" textLabel="מה עונים עליה" />
+          <Field label="משפט ראשי"><input className="input" name="hero_title" defaultValue={s.hero_title} maxLength={200} /></Field>
+          <Field label="משפט שני"><textarea className="input !min-h-20" name="hero_text" defaultValue={s.hero_text} maxLength={1000} /></Field>
+          <Field label="כותרת השיחה עם העורך"><input className="input" name="chat_title" defaultValue={s.chat_title} maxLength={200} /></Field>
+          <ListField name="chat" label="הודעות בשיחה" initial={s.chat} titleLabel="הודעה" textLabel='מי כותב. "אני" מופיע בצד שלך' />
+          <Field label="המשפט אחרי השיחה"><input className="input" name="chat_answer" defaultValue={s.chat_answer} maxLength={300} /></Field>
+          <Field label="כותרת לאנשים פרטיים"><input className="input" name="personal_title" defaultValue={s.personal_title} maxLength={200} /></Field>
+          <ListField name="personal" label="מה מקבלים אנשים פרטיים" initial={s.personal} />
+          <Field label="הבהרה על רווחים" hint="כדאי להשאיר. הבטחת רווח בפרסום עלולה להיחשב להטעיה"><input className="input" name="personal_note" defaultValue={s.personal_note} maxLength={500} /></Field>
+          <Field label="כותרת לבעלי עסקים"><input className="input" name="business_title" defaultValue={s.business_title} maxLength={200} /></Field>
+          <ListField name="business" label="מה מקבלים בעלי עסקים" initial={s.business} />
+          <Field label="כותרת הסיום"><input className="input" name="closing_title" defaultValue={s.closing_title} maxLength={200} /></Field>
         </fieldset>
         <fieldset className="grid gap-5 sm:grid-cols-2"><legend className="mb-4 text-2xl font-semibold">יצירת קשר</legend>
           <Field label="מייל"><input className="input" dir="ltr" type="email" name="contact_email" defaultValue={s.contact_email} /></Field>

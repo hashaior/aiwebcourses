@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "@fontsource/ibm-plex-sans-hebrew/400.css";
 import "@fontsource/ibm-plex-sans-hebrew/500.css";
 import "@fontsource/ibm-plex-sans-hebrew/600.css";
+import "@fontsource-variable/rubik";
 import "./globals.css";
 import { getSettings } from "@/lib/data";
 import { siteUrl } from "@/lib/env";

@@ -16,6 +16,7 @@
     "test:e2e": "node tests/e2e/run.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/rubik": "^5.3.1",
     "@fontsource/ibm-plex-sans-hebrew": "^5.3.1",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.121.0",

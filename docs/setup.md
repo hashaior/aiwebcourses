@@ -24,7 +24,7 @@
 ## 1. Supabase
 
 1. פתחו פרויקט חדש באזור אירופי.
-2. ב-SQL Editor הדביקו והריצו את `supabase/migrations/20261222000001_schema.sql`, ואחריו את `supabase/seed.sql` (הקורס לדוגמה, לא חובה).
+2. ב-SQL Editor הדביקו והריצו לפי הסדר את שני הקבצים שבתיקייה `supabase/migrations`, ואחריהם את `supabase/seed.sql` (הקורס לדוגמה, לא חובה).
 3. ב-Authentication > URL Configuration הגדירו ב-Site URL את כתובת האתר. הקישורים במיילים נבנים ממנה.
 4. ב-Authentication > Emails הדביקו את התבניות מ-`supabase/templates`: `confirmation` ב-Confirm signup, `invite` ב-Invite user, `recovery` ב-Reset password. **בלי השלב הזה הקישורים במיילים לא יעבדו.**
 5. באותו מקום, ב-SMTP Settings, חברו את שירות המייל. המייל המובנה של Supabase מיועד לניסיונות בלבד ושולח מעט מאוד הודעות.
